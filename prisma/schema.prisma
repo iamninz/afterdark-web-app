@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Booking {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  type      String
+  date      DateTime
+  guests    Int
+  status    String   @default("PENDING")
+  createdAt DateTime @default(now())
+  timeSlot  String?
+  phone     String?
+  paymentId String?
+  notes     String? @db.Text
+}
